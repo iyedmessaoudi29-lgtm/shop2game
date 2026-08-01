@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>شحن جواهر - Free Fire</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-card">
+        <span class="welcome-badge">مرحبا</span>
+        <h2>مرحبا بك في Divine-Ego</h2>
+        <p>هذا موقع برعاية كلان <strong>Divine Ego</strong>، أفضل موقع شحن جواهر فريفاير مع واجهة فضائية حديثة وسهلة الاستخدام.</p>
+        <ul>
+          <li>شحن باقات جواهر سهل وسريع.</li>
+          <li>استخدم كود <strong>NIGHTFURY</strong> للحصول على أول باقة مجانية.</li>
+        </ul>
+        <button id="enterBtn" type="button" class="secondary">دخول</button>
+      </div>
+    </div>
+
+    <div class="app-shell hidden" id="appShell">
+      <div class="top-title">divine--ego</div>
+      <div class="brand" aria-hidden="true">
+        <div class="admin">ادارة garena</div>
+        <div class="name">NIGHT FURY</div>
+      </div>
+      <main class="container">
+        <header>
+          <h1>شحن جواهر فريفاير</h1>
+        </header>
+
+      <section class="card">
+        <label for="userId">ادخل رقم UID (10 أرقام)</label>
+        <input id="userId" type="text" maxlength="10" inputmode="numeric" pattern="\d{10}" placeholder="مثال: 1234567890" />
+
+        <label for="pack">اختر باقة الجواهر</label>
+        <select id="pack">
+          {% for p in packs %}
+          <option value="{{ p.id }}">{{ p.gems }} جواهر — ${{ '%.2f' % p.price }}</option>
+          {% endfor %}
+        </select>
+
+        <div class="promo-row">
+          <label for="promoCode">ادخل كود الخصم</label>
+          <input id="promoCode" type="text" maxlength="16" placeholder="كود: NIGHTFURY" />
+          <small class="promo-hint">استخدم الكود للحصول على أول باقة مجانا عند اختيار أول باقة.</small>
+        </div>
+
+        <div class="actions">
+          <button id="buyBtn" type="button" class="primary">شحن الآن</button>
+        </div>
+
+        <div id="message" class="message" aria-live="polite"></div>
+      </section>
+
+      <div class="tournament-link">
+        <button id="tournamentBtn" type="button" class="secondary">بطولات فريفاير</button>
+      </div>
+
+      <footer>
+      </footer>
+      </main>
+    </div>
+
+    <section class="tournament-page hidden" id="tournamentPage">
+      <div class="tournament-card">
+        <h2>بطولات فريفاير</h2>
+        <p class="tournament-hint">اكتب UID الخاص بك ثم اضغط على تسجيل لتأكيد الدخول في البطولة.</p>
+        <label for="tournamentUserId">ادخل الـ UID</label>
+        <input id="tournamentUserId" type="text" maxlength="10" inputmode="numeric" placeholder="مثال: 1234567890" />
+        <button id="tournamentRegisterBtn" type="button" class="primary">تسجيل</button>
+        <div id="tournamentMessage" class="message" aria-live="polite"></div>
+        <button id="tournamentBackBtn" type="button" class="text-btn">العودة</button>
+      </div>
+    </section>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
